@@ -152,8 +152,6 @@ const notices = [
 ];
 const memberGrid=document.getElementById('memberGrid');
 memberGrid.innerHTML=members.map(m=>`<button type="button" class="member-card" data-member="${m.id}" data-id="${m.id}" style="--member-color:${m.color}" aria-label="${m.name} 상세 프로필 열기"><div class="member-image"><span class="member-number">${m.number}</span><img src="${m.image}" alt="${m.name} 원본 일러스트" loading="lazy"><span class="member-arrow">↗</span></div><div class="member-details"><h3>${m.name}</h3><p>${m.english} / ${m.role}</p></div><div class="member-strip"></div></button>`).join('');
-const musicGrid=document.getElementById('musicGrid');
-if (musicGrid) musicGrid.innerHTML=''; // Only confirmed album appears in the main feature; the element is optional.
 const galleryEntries = [
   {image:'assets/group-teaser.png',label:'GROUP TEASER',kind:'teaser',wide:true},
   ...members.map(m=>({image:m.image,label:`${m.english} / PORTRAIT`,kind:'portrait',wide:false})),

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d16">
+<title>SEO IHYEON — THE KEEPER | VANTA</title>
+<meta name="description" content="VANTA 서이현의 공식 프로필과 개인 아카이브. THE KEEPER.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#0b0e19;--panel:#131a2b;--blue:#6c91ff;--pale:#edf2ff;--muted:#aab5d0;--line:rgba(237,242,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--pale);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);letter-spacing:.18em;font-size:11px}.brand{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:.2em}.topbar nav{display:flex;gap:25px;color:#d4deF9}.topbar nav a:hover{color:var(--blue)}.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:5vw;padding:6vw 7vw;background:radial-gradient(ellipse at 80% 50%,#263d78 0%,#141a2c 48%,#0b0e19 75%)}.hero-copy .eyebrow,.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--blue);font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(58px,8vw,118px);line-height:.88;font-weight:500;letter-spacing:-.055em;margin:28px 0 18px}.hero h1 em{color:var(--blue);font-weight:500}.hero .sub{font-size:12px;letter-spacing:.24em;color:#d7e1ff}.hero .tagline{font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,34px);font-style:italic;margin:50px 0 26px}.hero .desc{color:var(--muted);line-height:1.9;font-size:13px;max-width:390px}.hero-cover{width:100%;max-height:82vh;object-fit:contain;object-position:center;filter:drop-shadow(0 28px 55px #0009)}.scroll{display:inline-block;margin-top:35px;color:var(--blue);font-size:10px;letter-spacing:.2em}.section{padding:110px 8vw;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:48px}.section h2{font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,76px);font-weight:500;line-height:1;margin:12px 0}.section-intro{max-width:390px;color:var(--muted);font-size:13px;line-height:1.9}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.profile-grid img{width:100%;max-height:650px;object-fit:cover;object-position:center 25%}.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:32px}.fact{padding:18px 5px;border-bottom:1px solid var(--line)}.fact small{display:block;color:var(--blue);font-size:9px;letter-spacing:.2em;margin-bottom:8px}.fact strong{font-size:14px;letter-spacing:.06em}.story{background:#101626}.story-card{border-left:2px solid var(--blue);padding:5px 0 5px 28px;max-width:780px}.story-card p{color:var(--muted);font-size:14px;line-height:2}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery figure{margin:0;background:var(--panel);overflow:hidden}.gallery img{display:block;width:100%;height:420px;object-fit:cover;transition:transform .6s}.gallery figure:hover img{transform:scale(1.035)}.gallery figcaption{padding:13px 15px;color:var(--muted);font-size:9px;letter-spacing:.16em}.music-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--panel);padding:28px;border:1px solid var(--line)}.music-card h3{font-family:'Playfair Display',serif;font-size:32px;font-weight:500;margin:8px 0}.music-card p{font-size:12px;color:var(--muted)}audio{max-width:320px;width:100%}.footer{padding:35px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.15em}.back{color:var(--blue)}
+.bgm-toggle{position:fixed;right:24px;bottom:24px;z-index:20;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(108,145,255,.55);border-radius:999px;background:rgba(19,26,43,.92);backdrop-filter:blur(12px);color:var(--pale);font:600 10px 'DM Sans',sans-serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 8px 28px #0005;transition:background .2s,border-color .2s}
+.bgm-toggle:hover{background:#202f55;border-color:var(--blue)}.bgm-dot{width:7px;height:7px;border-radius:50%;background:#8794b5;box-shadow:0 0 0 4px #8794b522}.bgm-toggle[aria-pressed="true"] .bgm-dot{background:var(--blue);box-shadow:0 0 0 4px #6c91ff33}.bgm-label{white-space:nowrap}
+@media(max-width:760px){.bgm-toggle{right:14px;bottom:14px;padding:12px 14px}.topbar{padding:0 18px}.topbar nav{gap:12px;font-size:9px}.hero{grid-template-columns:1fr;padding:55px 22px;gap:25px}.hero-copy{order:2}.hero-cover{order:1;max-height:65vh}.hero h1{font-size:64px}.section{padding:75px 22px}.section-head{display:block}.profile-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.gallery img{height:260px}.music-card{display:block}.music-card audio{margin-top:15px}.footer{padding:28px 22px;display:block;line-height:2.2}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">VANTA!</a><nav><a href="#profile">PROFILE</a><a href="#story">STORY</a><a href="#gallery">GALLERY</a><a href="#music">MUSIC</a></nav></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">VANTA! / PERSONAL ARTIST ARCHIVE</div><h1>SEO<br><em>IHYEON.</em></h1><div class="sub">THE KEEPER · LEADER · LEAD VOCAL</div><p class="tagline">Every door has two sides.</p><p class="desc">열 수 있는 문과 닫아야 하는 문. 모든 것을 지키려 했던 VANTA의 리더, 서이현의 개인 아카이브.</p><a class="scroll" href="#profile">SCROLL TO DISCOVER ↓</a></div>
+<img class="hero-cover" src="assets/member-gallery/seo-ihyeon/VANTA_01_서이현_개인티저.webp" alt="서이현 공식 개인 티저">
+</section>
+<section class="section" id="profile"><div class="section-head"><div><div class="eyebrow">01 / ARTIST PROFILE</div><h2>WHO IS<br>IHYEON?</h2></div><p class="section-intro">언제나 흔들림 없이 중심을 잡는 리더. 차분한 판단과 단단한 책임감 뒤에는 누구에게도 쉽게 보여주지 않는 두려움이 있다.</p></div>
+<div class="profile-grid"><img src="assets/member-gallery/seo-ihyeon/731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp" alt="서이현 포트레이트"><div><div class="eyebrow">SEO IHYEON · 서이현</div><p class="section-intro">VANTA의 리더이자 리드보컬. 공간과 경계를 다루는 공명자, THE KEEPER.</p><div class="facts"><div class="fact"><small>NAME</small><strong>서이현 / SEO IHYEON</strong></div><div class="fact"><small>AGE</small><strong>26 · 2026</strong></div><div class="fact"><small>POSITION</small><strong>LEADER · LEAD VOCAL</strong></div><div class="fact"><small>RESONANCE</small><strong>THE KEEPER</strong></div><div class="fact"><small>SIGNATURE COLOR</small><strong>#174BFF</strong></div><div class="fact"><small>KEYWORDS</small><strong>KEY · DOOR · DIMENSION</strong></div></div></div></div>
+</section>
+<section class="section story" id="story">
+<div class="section-head"><div><div class="eyebrow">02 / PAST &amp; HISTORY</div><h2>THE WEIGHT<br>OF CONTROL.</h2></div><p class="section-intro">완벽한 후계자로 자란 소년, 사랑 앞에서 침묵을 선택한 남자, 그리고 닫힌 문 앞에 남겨진 리더. 이현의 세 가지 기록.</p></div>
+<article class="story-card"><div class="eyebrow">01 / THE HEIR · BEFORE DEBUT</div><h3 style="font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin:18px 0 22px">후계자의 방식</h3>
+<p>이현은 재벌가의 후계자로 자랐다. 그가 배운 것은 원하는 것을 선택하는 법보다 주어진 책임을 완수하는 법에 가까웠다. 성과는 당연해야 했고, 실패는 설명해야 할 결함이었다. 감정을 드러내기보다 상황을 정리하고, 누군가의 선택을 기다리기보다 자신이 먼저 결론을 내리는 것이 익숙해졌다.</p>
+<p>연습생 시절에도 그 성향은 쉽게 사라지지 않았다. 도겸의 반항적인 태도와 시온의 독자적인 판단은 이현의 통제 방식과 자주 부딪혔다. 이현은 팀을 안정시키려 했지만, 멤버들에게는 때때로 자신의 기준을 강요하는 사람처럼 보이기도 했다.</p>
+<p>그에게 통제는 권력을 드러내기 위한 행동이 아니었다. 문제가 생기기 전에 막아야 한다는 책임감, 그리고 자신이 놓친 순간 누군가 다칠 수 있다는 두려움에서 비롯된 방식이었다. 하지만 모든 것을 대신 결정하는 일이 언제나 누군가를 지키는 것은 아니었다.</p></article>
+<article class="story-card" style="margin-top:58px"><div class="eyebrow">02 / THE PROMISE · BEFORE DEBUT</div><h3 style="font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin:18px 0 22px">나중이라는 약속</h3>
+<p>이현에게는 사랑했던 사람이 있었다. 상대는 회사가 멤버들의 사생활과 일상을 과도하게 통제하는 현실을 문제 삼았다. 이현 역시 그 문제가 잘못되었다는 사실을 알고 있었지만, 당시 그는 정면으로 맞설 준비가 되어 있지 않았다.</p>
+<p>그는 상대에게 조금만 더 참아 달라고 말했다. 일단 데뷔하고 나면 달라질 거라고, 지금은 자신을 믿고 조용히 기다려 달라고. 이현에게 그것은 관계를 지키기 위한 약속이었지만, 상대에게는 자신의 고통을 미루라는 요구였다.</p>
+<p>끝내 두 사람은 헤어졌다. 이현은 관계가 끝난 뒤에도 자신의 선택이 틀렸다고 인정하지 못했다. 당시에는 그게 최선이었다고 생각했고, 그 생각을 붙잡는 것이 무너진 관계를 마주하는 것보다 쉬웠다. 그러나 시간이 흐를수록 그가 지키려 했던 것은 상대가 아니라 자신이 통제할 수 있는 상황이었다는 의심이 남았다.</p></article>
+<article class="story-card" style="margin-top:58px"><div class="eyebrow">03 / THE 47 SECONDS · 2024.07.19</div><h3 style="font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin:18px 0 22px">닫힌 문, 남겨진 서명</h3>
+<p>2024년 7월 19일, VEILLINE 지하 2층에서 경계가 불안정해지는 사건이 발생했다. 한서율의 시간 능력이 폭주하며 두 세계가 47초 동안 겹쳤고, 지하 시설에는 검은 문이 나타났다. 그 안에는 정해원이 남아 있었다.</p>
+<p>태경은 문 안에 사람이 있다며 열어 달라고 요청했다. 이현은 경계가 더 크게 무너질 가능성을 우려했다. 문을 열면 해원뿐 아니라 더 많은 사람이 위험해질 수 있다고 판단했다. 그는 결국 자신의 능력으로 문을 봉쇄했다.</p>
+<p>“문 열어. 아직 안에 사람 있잖아.”</p>
+<p>“지금 열면 다 끝나.”</p>
+<p>사건이 끝난 뒤 회사는 이를 시설 사고로 처리했다. 이현은 현장의 모든 사실을 확인하지 않은 채 시설 사고라는 내용의 진술서에 서명했다. 그에게 그 서명은 상황을 마무리하기 위한 선택이었지만, 훗날 과거를 다시 열어젖히는 증거가 된다.</p></article>
+<article class="story-card" style="margin-top:58px"><div class="eyebrow">04 / THE RETURN · 2026.11</div><h3 style="font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,36px);font-weight:500;margin:18px 0 22px">돌아온 사람</h3>
+<p>2026년, 이현의 과거 연인이 VANTA의 그룹 홍보책임자로 돌아온다. 예상하지 못했던 재회였다. 이현은 흔들리는 표정을 보이지 않으려 하지만, 과거에 끝내지 못했던 대화와 자신이 외면했던 선택들이 다시 눈앞에 놓인다.</p>
+<p>그리고 47초 사건과 관련된 음성 파일이 익명 계정을 통해 공개된다. 파일을 공개한 인물은 한서율이다. 과거 사건을 다시 마주하게 만들려는 서율의 선택과, 각 멤버에게 도착한 협박은 서로 다른 문제다. 이현은 자신이 서명한 문서와 당시의 판단을 더 이상 모른 척할 수 없게 된다.</p>
+<p>과거의 연인이 홍보책임자로 돌아온 지금, 이현은 다시 침묵을 요구하고 싶은 충동과 진실을 말해야 한다는 책임 사이에 놓인다. 이번에는 상대의 선택을 대신 결정하지 않는 것. 그것이 그가 마주해야 할 가장 어려운 문이다.</p></article>
+</section>
+<section class="section" id="gallery"><div class="section-head"><div><div class="eyebrow">03 / VISUAL ARCHIVE</div><h2>PHOTO<br><em>DIARY.</em></h2></div><p class="section-intro">Different moments, one person. 서이현의 화보와 비주얼 기록.</p></div>
+<div class="gallery">
+<figure><img src="assets/member-gallery/seo-ihyeon/VANTA_01_서이현_개인티저.webp" alt="서이현 개인 티저"><figcaption>01 / OFFICIAL TEASER</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp" alt="서이현 포트레이트"><figcaption>02 / PORTRAIT</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/from-PixAI-2075350783640508938.webp" alt="서이현 비주얼 아카이브"><figcaption>03 / ORIGINAL VISUAL</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/새틴 침대 위 몽환적인 흑발 남성.webp" alt="서이현 새틴 화보"><figcaption>04 / SATIN MOOD</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/서이현의 다음 장면_VEVENT.webp" alt="서이현 다음 장면"><figcaption>05 / THE NEXT SCENE</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/창가의 고요한 오후, 후드티 소년.webp" alt="서이현 창가 화보"><figcaption>06 / WINDOW LIGHT</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/카페에서 쉬는 검은 머리 남자-1.webp" alt="서이현 카페 화보"><figcaption>07 / OFF DUTY</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/햇살 가득한 방의 편안한 청년-2.webp" alt="서이현 햇살 화보"><figcaption>08 / SOFT DAYLIGHT</figcaption></figure>
+<figure><img src="assets/member-gallery/seo-ihyeon/햇살 속 흰 꽃을 든 소년.webp" alt="서이현 흰 꽃 화보"><figcaption>09 / WHITE FLOWER</figcaption></figure>
+</div></section>
+<section class="section" id="music"><div class="section-head"><div><div class="eyebrow">04 / SOLO MUSIC</div><h2>THE<br><em>SIGNATURE.</em></h2></div><p class="section-intro">서명 · SIGNATURE (WORKING TITLE)</p></div><div class="music-card"><div><div class="eyebrow">IHYEON SOLO PROJECT</div><h3>서명 (SIGNATURE)</h3><p>THE KEEPER · CINEMATIC ALTERNATIVE R&amp;B / DARK SYNTH-POP</p></div><div style="color:var(--muted);font-size:11px;letter-spacing:.12em">COMING SOON</div></div></section>
+</main>
+<footer class="footer"><span>VANTA! / SEO IHYEON PERSONAL ARCHIVE</span><a class="back" href="index.html">← BACK TO OFFICIAL SITE</a></footer>
+<button class="bgm-toggle" id="ihyeon-bgm" type="button" aria-pressed="false" aria-label="배경음악 재생"><span class="bgm-dot" aria-hidden="true"></span><span class="bgm-label" id="ihyeon-bgm-label">BGM OFF</span></button>
+<audio id="ihyeon-bgm-audio" src="assets/audio/새벽의 잔상 (Afterimage).mp3" preload="none" loop></audio>
+<script>
+(function(){const button=document.getElementById('ihyeon-bgm');const audio=document.getElementById('ihyeon-bgm-audio');const label=document.getElementById('ihyeon-bgm-label');if(!button||!audio||!label)return;button.addEventListener('click',async function(){if(audio.paused){try{await audio.play();button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','배경음악 끄기');label.textContent='BGM ON';}catch(error){label.textContent='재생할 수 없음';button.setAttribute('aria-pressed','false');}}else{audio.pause();button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','배경음악 재생');label.textContent='BGM OFF';}});})();
+</script>
+</body></html>

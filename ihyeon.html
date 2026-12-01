@@ -30,6 +30,16 @@
 .all-members-link span{color:var(--blue,var(--pink))}
 @media(max-width:900px){.switch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.member-switch{padding:65px 22px}.switch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.switch-card{padding:18px 20px}}
 
+
+/* VANTA IMAGE LIGHTBOX */
+.gallery figure img,.profile-grid>img,.hero-cover{cursor:zoom-in}
+#vanta-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:5vh 5vw;background:rgba(5,5,10,.94);backdrop-filter:blur(12px)}
+#vanta-lightbox.open{display:flex}
+#vanta-lightbox img{max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 24px 90px #000b}
+#vanta-lightbox button{position:absolute;top:20px;right:24px;border:1px solid rgba(255,255,255,.5);background:rgba(20,15,25,.8);color:white;width:46px;height:46px;border-radius:50%;font-size:24px;cursor:pointer}
+#vanta-lightbox .lightbox-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#eee;font-size:10px;letter-spacing:.15em}
+.gallery figure img:hover,.profile-grid>img:hover,.hero-cover:hover{filter:brightness(1.06)}
+@media(max-width:760px){#vanta-lightbox{padding:6vh 3vw}#vanta-lightbox img{max-width:94vw;max-height:84vh}#vanta-lightbox button{top:12px;right:12px}}
 </style>
 </head>
 <body>
@@ -106,5 +116,18 @@
 <audio id="ihyeon-bgm-audio" src="assets/audio/이름 없는 상흔 (Nameless Scar).mp3" preload="none" loop></audio>
 <script>
 (function(){const button=document.getElementById('ihyeon-bgm');const audio=document.getElementById('ihyeon-bgm-audio');const label=document.getElementById('ihyeon-bgm-label');if(!button||!audio||!label)return;button.addEventListener('click',async function(){if(audio.paused){try{await audio.play();button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','배경음악 끄기');label.textContent='BGM ON';}catch(error){label.textContent='재생할 수 없음';button.setAttribute('aria-pressed','false');}}else{audio.pause();button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','배경음악 재생');label.textContent='BGM OFF';}});})();
+</script>
+
+<div id="vanta-lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대 보기" tabindex="-1"><button type="button" aria-label="이미지 닫기">×</button><img alt=""><div class="lightbox-hint">CLICK IMAGE OR PRESS ESC TO CLOSE</div></div>
+<script>
+(function(){
+ const box=document.getElementById('vanta-lightbox'); if(!box)return;
+ const enlarged=box.querySelector('img'); const close=()=>{box.classList.remove('open');enlarged.removeAttribute('src');document.body.style.overflow='';};
+ const open=img=>{if(!img||!img.src)return;enlarged.src=img.currentSrc||img.src;enlarged.alt=img.alt||'VANTA member image';box.classList.add('open');document.body.style.overflow='hidden';box.focus();};
+ document.querySelectorAll('.gallery img,.profile-grid>img,.hero-cover').forEach(img=>{img.addEventListener('click',()=>open(img));img.setAttribute('title','클릭하면 크게 볼 수 있어');});
+ box.addEventListener('click',e=>{if(e.target===box||e.target===closeBtn||e.target===enlarged)close();});
+ const closeBtn=box.querySelector('button'); closeBtn.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))close();});
+})();
 </script>
 </body></html>

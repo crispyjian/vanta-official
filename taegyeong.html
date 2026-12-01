@@ -22,7 +22,7 @@
 .member-switch .switch-eyebrow{font-size:10px;letter-spacing:.28em;color:var(--blue,var(--pink));font-weight:700}
 .member-switch h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,58px);font-weight:500;margin:14px 0 8px}
 .member-switch>p{font-size:13px;color:var(--muted);margin:0 0 28px}
-.switch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px}
+.switch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:none}
 .switch-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
 .switch-card:hover{border-color:var(--blue,var(--pink));transform:translateY(-3px)}
 .switch-card.current{border-color:var(--blue,var(--pink));background:rgba(108,145,255,.08)}
@@ -32,7 +32,7 @@
 .switch-arrow{position:absolute;right:22px;top:24px;color:var(--blue,var(--pink));font-size:18px}
 .all-members-link{display:inline-flex;gap:20px;align-items:center;margin-top:25px;padding-bottom:7px;border-bottom:1px solid var(--blue,var(--pink));font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--pale)}
 .all-members-link span{color:var(--blue,var(--pink))}
-@media(max-width:640px){.member-switch{padding:65px 22px}.switch-grid{grid-template-columns:1fr}.switch-card{padding:18px 20px}}
+@media(max-width:900px){.switch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.member-switch{padding:65px 22px}.switch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.switch-card{padding:18px 20px}}
 
 </style>
 </head>
@@ -78,14 +78,23 @@
 
 <section class="member-switch" id="other-members">
   <div class="switch-eyebrow">VANTA! / MEMBER ARCHIVE</div>
-  <h2>OTHER MEMBERS</h2>
-  <p>멤버들의 개인 아카이브를 둘러보세요.</p>
+  <h2>ALL MEMBERS</h2>
+  <p>다섯 멤버의 개인 아카이브를 이동할 수 있어.</p>
   <div class="switch-grid">
     <a class="switch-card " href="ihyeon.html" >
       <span class="switch-no">01</span><span class="switch-name">SEO IHYEON</span><span class="switch-ko">서이현</span><span class="switch-arrow">↗</span>
     </a>
+    <a class="switch-card " href="sion.html" >
+      <span class="switch-no">02</span><span class="switch-name">BAEK SION</span><span class="switch-ko">백시온</span><span class="switch-arrow">↗</span>
+    </a>
+    <a class="switch-card " href="dogyeom.html" >
+      <span class="switch-no">03</span><span class="switch-name">CHA DOGYEOM</span><span class="switch-ko">차도겸</span><span class="switch-arrow">↗</span>
+    </a>
     <a class="switch-card current" href="taegyeong.html" aria-current="page">
       <span class="switch-no">04</span><span class="switch-name">YOO TAEGYEONG</span><span class="switch-ko">유태경</span><span class="switch-arrow">↗</span>
+    </a>
+    <a class="switch-card " href="seoyul.html" >
+      <span class="switch-no">05</span><span class="switch-name">HAN SEOYUL</span><span class="switch-ko">한서율</span><span class="switch-arrow">↗</span>
     </a>
   </div>
   <a class="all-members-link" href="index.html#artist">VIEW ALL MEMBERS <span>↗</span></a>

@@ -10,6 +10,12 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 :root{--bg:#100d16;--panel:#191420;--pink:#e8a6c9;--pale:#f7eaf2;--muted:#b8aab8;--line:rgba(247,234,242,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--pale);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);letter-spacing:.18em;font-size:11px}.brand{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:.2em}.topbar nav{display:flex;gap:25px;color:#d4c5d2}.topbar nav a:hover{color:var(--pink)}.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:5vw;padding:6vw 7vw;background:radial-gradient(ellipse at 80% 50%,#3b253a 0%,#17121d 48%,#100d16 75%)}.hero-copy .eyebrow,.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--pink);font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(58px,8vw,118px);line-height:.88;font-weight:500;letter-spacing:-.055em;margin:28px 0 18px}.hero h1 em{color:var(--pink);font-weight:500}.hero .sub{font-size:12px;letter-spacing:.24em;color:#d7c8d5}.hero .tagline{font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,34px);font-style:italic;margin:50px 0 26px}.hero .desc{color:var(--muted);line-height:1.9;font-size:13px;max-width:390px}.hero-cover{width:100%;max-height:82vh;object-fit:contain;object-position:center;filter:drop-shadow(0 28px 55px #0009)}.scroll{display:inline-block;margin-top:35px;color:var(--pink);font-size:10px;letter-spacing:.2em}.section{padding:110px 8vw;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:48px}.section h2{font-family:'Playfair Display',serif;font-size:clamp(42px,6vw,76px);font-weight:500;line-height:1;margin:12px 0}.section-intro{max-width:390px;color:var(--muted);font-size:13px;line-height:1.9}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.profile-grid img{width:100%;max-height:650px;object-fit:cover;object-position:center 25%}.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:32px}.fact{padding:18px 5px;border-bottom:1px solid var(--line)}.fact small{display:block;color:var(--pink);font-size:9px;letter-spacing:.2em;margin-bottom:8px}.fact strong{font-size:14px;letter-spacing:.06em}.story{background:#17121d}.story-card{border-left:2px solid var(--pink);padding:5px 0 5px 28px;max-width:780px}.story-card p{color:var(--muted);font-size:14px;line-height:2}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery figure{margin:0;background:var(--panel);overflow:hidden}.gallery img{display:block;width:100%;height:420px;object-fit:cover;transition:transform .6s}.gallery figure:hover img{transform:scale(1.035)}.gallery figcaption{padding:13px 15px;color:var(--muted);font-size:9px;letter-spacing:.16em}.music-card{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--panel);padding:28px;border:1px solid var(--line)}.music-card h3{font-family:'Playfair Display',serif;font-size:32px;font-weight:500;margin:8px 0}.music-card p{font-size:12px;color:var(--muted)}audio{max-width:320px;width:100%}.footer{padding:35px 8vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.15em}.back{color:var(--pink)}
+.bgm-toggle{position:fixed;right:24px;bottom:24px;z-index:20;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(232,166,201,.55);border-radius:999px;background:rgba(25,20,32,.92);backdrop-filter:blur(12px);color:var(--pale);font:600 10px 'DM Sans',sans-serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 8px 28px #0005;transition:background .2s,border-color .2s}
+.bgm-toggle:hover{background:#352337;border-color:var(--pink)}
+.bgm-dot{width:7px;height:7px;border-radius:50%;background:#9d879b;box-shadow:0 0 0 4px #9d879b22}
+.bgm-toggle[aria-pressed="true"] .bgm-dot{background:var(--pink);box-shadow:0 0 0 4px #e8a6c933}
+.bgm-label{white-space:nowrap}
+@media(max-width:760px){.bgm-toggle{right:14px;bottom:14px;padding:12px 14px}}
 @media(max-width:760px){.topbar{padding:0 18px}.topbar nav{gap:12px;font-size:9px}.hero{grid-template-columns:1fr;padding:55px 22px;gap:25px}.hero-copy{order:2}.hero-cover{order:1;max-height:65vh}.hero h1{font-size:64px}.section{padding:75px 22px}.section-head{display:block}.profile-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.gallery img{height:260px}.music-card{display:block}.music-card audio{margin-top:15px}.footer{padding:28px 22px;display:block;line-height:2.2}}
 </style>
 </head>
@@ -53,4 +59,36 @@
 <section class="section" id="music"><div class="section-head"><div><div class="eyebrow">04 / SOLO MUSIC</div><h2>AFTER<br><em>IMAGE.</em></h2></div><p class="section-intro">새벽의 잔상 · AFTERIMAGE</p></div><div class="music-card"><div><div class="eyebrow">TAEGYEONG SOLO TRACK</div><h3>새벽의 잔상</h3><p>AFTERIMAGE · THE ECHO</p></div><audio controls preload="none"><source src="assets/audio/새벽의 잔상 (Afterimage).mp3" type="audio/mpeg"></audio></div></section>
 </main>
 <footer class="footer"><span>VANTA! / YOO TAEGYEONG PERSONAL ARCHIVE</span><a class="back" href="index.html">← BACK TO OFFICIAL SITE</a></footer>
+
+<button class="bgm-toggle" id="taegyeong-bgm" type="button" aria-pressed="false" aria-label="배경음악 재생">
+<span class="bgm-dot" aria-hidden="true"></span><span class="bgm-label" id="taegyeong-bgm-label">BGM OFF</span>
+</button>
+<audio id="taegyeong-bgm-audio" src="assets/audio/새벽의 잔상 (Afterimage).mp3" preload="none" loop></audio>
+<script>
+(function(){
+  const button=document.getElementById('taegyeong-bgm');
+  const audio=document.getElementById('taegyeong-bgm-audio');
+  const label=document.getElementById('taegyeong-bgm-label');
+  if(!button||!audio||!label)return;
+  button.addEventListener('click',async function(){
+    if(audio.paused){
+      try{
+        await audio.play();
+        button.setAttribute('aria-pressed','true');
+        button.setAttribute('aria-label','배경음악 끄기');
+        label.textContent='BGM ON · 새벽의 잔상';
+      }catch(error){
+        label.textContent='재생할 수 없음';
+        button.setAttribute('aria-pressed','false');
+      }
+    }else{
+      audio.pause();
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-label','배경음악 재생');
+      label.textContent='BGM OFF';
+    }
+  });
+})();
+</script>
+
 </body></html>

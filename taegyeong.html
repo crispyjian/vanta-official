@@ -44,6 +44,11 @@
 #vanta-lightbox .lightbox-hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#eee;font-size:10px;letter-spacing:.15em}
 .gallery figure img:hover,.profile-grid>img:hover,.hero-cover:hover{filter:brightness(1.06)}
 @media(max-width:760px){#vanta-lightbox{padding:6vh 3vw}#vanta-lightbox img{max-width:94vw;max-height:84vh}#vanta-lightbox button{top:12px;right:12px}}
+
+/* TAEGYEONG GALLERY — KEEP THE FACE IN FRAME */
+.gallery figure{min-width:0}
+.gallery img{height:520px;object-fit:cover;object-position:center 12%;background:#211a26}
+@media(max-width:760px){.gallery img{height:380px;object-fit:cover;object-position:center 10%}}
 </style>
 </head>
 <body>

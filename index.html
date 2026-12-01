@@ -131,8 +131,21 @@
     </section>
 
     <section id="archive" class="archive section-anchor"><div class="section-head"><div><div class="eyebrow">03 / THE VISUAL ARCHIVE</div><h2>VISUAL<br><em>DIARY.</em></h2></div><div class="section-side">CAPTURE THE<br>UNFORGETTABLE.</div></div>
-      <div class="filter-bar" role="group" aria-label="사진 종류 선택"><button class="filter active" type="button" data-filter="all" aria-pressed="true">ALL <sup>67</sup></button><button class="filter" type="button" data-filter="member" aria-pressed="false">MEMBERS <sup>46</sup></button><button class="filter" type="button" data-filter="portrait" aria-pressed="false">PORTRAITS <sup>05</sup></button><button class="filter" type="button" data-filter="teaser" aria-pressed="false">TEASERS <sup>06</sup></button><button class="filter" type="button" data-filter="taegyeong" aria-pressed="false">TAEGYEONG <sup>08</sup></button><button class="filter" type="button" data-filter="album" aria-pressed="false">ALBUM <sup>01</sup></button><button class="filter" type="button" data-filter="logo" aria-pressed="false">IDENTITY <sup>01</sup></button></div>
+      <div class="filter-bar" role="group" aria-label="사진 종류 선택">
+        <button class="filter active" type="button" data-filter="all" aria-pressed="true">ALL <sup>67</sup></button>
+        <button class="filter" type="button" data-filter="member" aria-pressed="false">MEMBERS <sup>46</sup></button>
+        <button class="filter" type="button" data-filter="portrait" aria-pressed="false">PORTRAITS <sup>05</sup></button>
+        <button class="filter" type="button" data-filter="teaser" aria-pressed="false">TEASERS <sup>06</sup></button>
+        <button class="filter" type="button" data-filter="ihyeon" aria-pressed="false">IHYEON <sup>11</sup></button>
+        <button class="filter" type="button" data-filter="sion" aria-pressed="false">SION <sup>11</sup></button>
+        <button class="filter" type="button" data-filter="dogyeom" aria-pressed="false">DOGYEOM <sup>13</sup></button>
+        <button class="filter" type="button" data-filter="taegyeong" aria-pressed="false">TAEGYEONG <sup>08</sup></button>
+        <button class="filter" type="button" data-filter="seoyul" aria-pressed="false">SEOYUL <sup>11</sup></button>
+        <button class="filter" type="button" data-filter="album" aria-pressed="false">ALBUM <sup>01</sup></button>
+        <button class="filter" type="button" data-filter="logo" aria-pressed="false">IDENTITY <sup>01</sup></button>
+      </div>
       <div class="gallery" id="gallery"></div>
+      <button class="gallery-more" id="galleryMore" type="button" aria-expanded="false">MORE <span aria-hidden="true">＋</span></button>
     </section>
 
     <section class="interlude"><div class="interlude-content"><div class="interlude-label">VANTA! / EVERY STORY HAS ANOTHER SIDE</div><h2>BRIGHT<br>LIGHTS.<br><i>HIDDEN</i><br>STORIES.</h2><p>무대 위의 다섯 명. 무대 뒤의 다섯 가지 비밀.<br>우리가 보여주는 모습이 전부는 아닐지도.</p><button class="interlude-reveal" id="secretButton" type="button" aria-expanded="false">UNLOCK THE OTHER SIDE <span>↗</span></button><p class="secret-message" id="secretMessage" hidden>47 SECONDS. FIVE STORIES. ONE NIGHT THAT NEVER DISAPPEARED.</p></div><div class="interlude-logo"><img src="assets/vanta-original-logo.png" alt="VANTA 공식 크롬 네온 로고" loading="lazy"/></div></section>
@@ -169,61 +182,62 @@ memberGrid.innerHTML=members.map(m=>`<button type="button" class="member-card" d
 const galleryEntries = [
   {image:'assets/group-teaser.png',label:'GROUP TEASER',kind:'teaser',wide:true},
   ...members.map(m=>({image:m.archiveImage||m.image,label:`${m.english} / PORTRAIT`,kind:'portrait',wide:false})),
-  {image:"assets/member-gallery/seo-ihyeon/731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp",label:"731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/VANTA_01_서이현_개인티저.webp",label:"VANTA_01_서이현_개인티저.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/VANTA_IHYEON_TEASER.webp",label:"VANTA_IHYEON_TEASER.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/from-PixAI-2075350783640508938.webp",label:"from-PixAI-2075350783640508938.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/눈 감은 채 잠든 우아한 청년.webp",label:"눈 감은 채 잠든 우아한 청년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/새틴 침대 위 몽환적인 흑발 남성.webp",label:"새틴 침대 위 몽환적인 흑발 남성.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/서이현의 다음 장면_VEVENT.webp",label:"서이현의 다음 장면_VEVENT.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/창가의 고요한 오후, 후드티 소년.webp",label:"창가의 고요한 오후, 후드티 소년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/카페에서 쉬는 검은 머리 남자-1.webp",label:"카페에서 쉬는 검은 머리 남자-1.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/햇살 가득한 방의 편안한 청년-2.webp",label:"햇살 가득한 방의 편안한 청년-2.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/햇살 속 흰 꽃을 든 소년.webp",label:"햇살 속 흰 꽃을 든 소년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/seo-ihyeon/헤드폰을 두른 차분한 청년.webp",label:"헤드폰을 두른 차분한 청년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/A302F7CB-0FEB-440A-9050-0896ED373D06(1).webp",label:"A302F7CB-0FEB-440A-9050-0896ED373D06(1).webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/VANTA_02_백시온_개인티저.webp",label:"VANTA_02_백시온_개인티저.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/from-PixAI-2075360408272686654.webp",label:"from-PixAI-2075360408272686654.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/가을 햇살 속 시온이의 미소-2.webp",label:"가을 햇살 속 시온이의 미소-2.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/금발 미남의 겨울 핑거건 포즈.webp",label:"금발 미남의 겨울 핑거건 포즈.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/달빛 책을 읽는 포근한 저녁-3.webp",label:"달빛 책을 읽는 포근한 저녁-3.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/루미에르 시온 특별호 표지.webp",label:"루미에르 시온 특별호 표지.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/민망한 미소의 금발 캐릭터.webp",label:"민망한 미소의 금발 캐릭터.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/밝게 웃는 금발 남자의 손가락 포즈.webp",label:"밝게 웃는 금발 남자의 손가락 포즈.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/벚꽃과 함께한 플래티넘 블론드 초상.webp",label:"벚꽃과 함께한 플래티넘 블론드 초상.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/baek-sion/카페에서 아이스라떼를 마시는 금발 청년-1.webp",label:"카페에서 아이스라떼를 마시는 금발 청년-1.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/38C7484A-5C06-440A-8905-9472F3E9610C.webp",label:"38C7484A-5C06-440A-8905-9472F3E9610C.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/VANTA_03_차도겸_개인티저.webp",label:"VANTA_03_차도겸_개인티저.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/from-PixAI-2075358271081253269.webp",label:"from-PixAI-2075358271081253269.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/도시 그래피티 벽의 쓸쓸한 미소.webp",label:"도시 그래피티 벽의 쓸쓸한 미소.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/따뜻한 조명 속 타투한 청년.webp",label:"따뜻한 조명 속 타투한 청년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/문신 손동작의 차도겸 클로즈업.webp",label:"문신 손동작의 차도겸 클로즈업.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/문신한 손으로 턱을 괸 무심한 청년.webp",label:"문신한 손으로 턱을 괸 무심한 청년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/반쯤 감긴 눈빛의 버건디 헤어 초상.webp",label:"반쯤 감긴 눈빛의 버건디 헤어 초상.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/차도겸, 크리스털 패션 커버.webp",label:"차도겸, 크리스털 패션 커버.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/차도겸의 겨울 패션 매거진 화보.webp",label:"차도겸의 겨울 패션 매거진 화보.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/차도겸의 미니멀 데일리 룩.webp",label:"차도겸의 미니멀 데일리 룩.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/크리스털 매거진_ 차도겸 이클립스.webp",label:"크리스털 매거진_ 차도겸 이클립스.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/cha-dogyeom/햇살 아래 꽃가지를 든 도겸.webp",label:"햇살 아래 꽃가지를 든 도겸.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/DDB71509-2269-4238-9666-76B11B171B8C.webp",label:"DDB71509-2269-4238-9666-76B11B171B8C.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/VANTA_05_한서율_개인티저.webp",label:"VANTA_05_한서율_개인티저.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/from-PixAI-2075358418485985800.webp",label:"from-PixAI-2075358418485985800.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/네온 겨울 패션 매거진 한서율.webp",label:"네온 겨울 패션 매거진 한서율.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/벚꽃을 든 푸른 머리 소년(2).webp",label:"벚꽃을 든 푸른 머리 소년(2).webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/은은한 미소의 별빛 청년.webp",label:"은은한 미소의 별빛 청년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/파란 머리 고양이 비니의 청춘 초상.webp",label:"파란 머리 고양이 비니의 청춘 초상.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/편안한 실내의 푸른 머리 소년.webp",label:"편안한 실내의 푸른 머리 소년.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/푸른 머리 소년의 다정한 미소.webp",label:"푸른 머리 소년의 다정한 미소.webp",kind:'member',wide:false},
-  {image:"assets/member-gallery/han-seoyul/푸른 머리의 장난스러운 유혹자.webp",label:"푸른 머리의 장난스러운 유혹자.webp",kind:'member',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp",label:"731B37B7-58E7-4AAA-BC9B-40E486C1454D.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/VANTA_01_서이현_개인티저.webp",label:"VANTA_01_서이현_개인티저.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/from-PixAI-2075350783640508938.webp",label:"from-PixAI-2075350783640508938.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/눈 감은 채 잠든 우아한 청년.webp",label:"눈 감은 채 잠든 우아한 청년.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/새틴 침대 위 몽환적인 흑발 남성.webp",label:"새틴 침대 위 몽환적인 흑발 남성.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/서이현의 다음 장면_VEVENT.webp",label:"서이현의 다음 장면_VEVENT.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/창가의 고요한 오후, 후드티 소년.webp",label:"창가의 고요한 오후, 후드티 소년.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/카페에서 쉬는 검은 머리 남자-1.webp",label:"카페에서 쉬는 검은 머리 남자-1.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/햇살 가득한 방의 편안한 청년-2.webp",label:"햇살 가득한 방의 편안한 청년-2.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/햇살 속 흰 꽃을 든 소년.webp",label:"햇살 속 흰 꽃을 든 소년.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/seo-ihyeon/헤드폰을 두른 차분한 청년.webp",label:"헤드폰을 두른 차분한 청년.webp",kind:'member',person:'ihyeon',wide:false},
+  {image:"assets/member-gallery/baek-sion/A302F7CB-0FEB-440A-9050-0896ED373D06(1).webp",label:"A302F7CB-0FEB-440A-9050-0896ED373D06(1).webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/VANTA_02_백시온_개인티저.webp",label:"VANTA_02_백시온_개인티저.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/from-PixAI-2075360408272686654.webp",label:"from-PixAI-2075360408272686654.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/가을 햇살 속 시온이의 미소-2.webp",label:"가을 햇살 속 시온이의 미소-2.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/금발 미남의 겨울 핑거건 포즈.webp",label:"금발 미남의 겨울 핑거건 포즈.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/달빛 책을 읽는 포근한 저녁-3.webp",label:"달빛 책을 읽는 포근한 저녁-3.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/루미에르 시온 특별호 표지.webp",label:"루미에르 시온 특별호 표지.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/민망한 미소의 금발 캐릭터.webp",label:"민망한 미소의 금발 캐릭터.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/밝게 웃는 금발 남자의 손가락 포즈.webp",label:"밝게 웃는 금발 남자의 손가락 포즈.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/벚꽃과 함께한 플래티넘 블론드 초상.webp",label:"벚꽃과 함께한 플래티넘 블론드 초상.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/baek-sion/카페에서 아이스라떼를 마시는 금발 청년-1.webp",label:"카페에서 아이스라떼를 마시는 금발 청년-1.webp",kind:'member',person:'sion',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/38C7484A-5C06-440A-8905-9472F3E9610C.webp",label:"38C7484A-5C06-440A-8905-9472F3E9610C.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/VANTA_03_차도겸_개인티저.webp",label:"VANTA_03_차도겸_개인티저.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/from-PixAI-2075358271081253269.webp",label:"from-PixAI-2075358271081253269.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/도시 그래피티 벽의 쓸쓸한 미소.webp",label:"도시 그래피티 벽의 쓸쓸한 미소.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/따뜻한 조명 속 타투한 청년.webp",label:"따뜻한 조명 속 타투한 청년.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/문신 손동작의 차도겸 클로즈업.webp",label:"문신 손동작의 차도겸 클로즈업.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/문신한 손으로 턱을 괸 무심한 청년.webp",label:"문신한 손으로 턱을 괸 무심한 청년.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/반쯤 감긴 눈빛의 버건디 헤어 초상.webp",label:"반쯤 감긴 눈빛의 버건디 헤어 초상.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/차도겸, 크리스털 패션 커버.webp",label:"차도겸, 크리스털 패션 커버.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/차도겸의 겨울 패션 매거진 화보.webp",label:"차도겸의 겨울 패션 매거진 화보.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/차도겸의 미니멀 데일리 룩.webp",label:"차도겸의 미니멀 데일리 룩.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/크리스털 매거진_ 차도겸 이클립스.webp",label:"크리스털 매거진_ 차도겸 이클립스.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/cha-dogyeom/햇살 아래 꽃가지를 든 도겸.webp",label:"햇살 아래 꽃가지를 든 도겸.webp",kind:'member',person:'dogyeom',wide:false},
+  {image:"assets/member-gallery/han-seoyul/DDB71509-2269-4238-9666-76B11B171B8C.webp",label:"DDB71509-2269-4238-9666-76B11B171B8C.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/VANTA_05_한서율_개인티저.webp",label:"VANTA_05_한서율_개인티저.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/from-PixAI-2075358418485985800.webp",label:"from-PixAI-2075358418485985800.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/네온 겨울 패션 매거진 한서율.webp",label:"네온 겨울 패션 매거진 한서율.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/벚꽃을 든 푸른 머리 소년(2).webp",label:"벚꽃을 든 푸른 머리 소년(2).webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/은은한 미소의 별빛 청년.webp",label:"은은한 미소의 별빛 청년.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/파란 머리 고양이 비니의 청춘 초상.webp",label:"파란 머리 고양이 비니의 청춘 초상.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/편안한 실내의 푸른 머리 소년.webp",label:"편안한 실내의 푸른 머리 소년.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/푸른 머리 소년의 다정한 미소.webp",label:"푸른 머리 소년의 다정한 미소.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/푸른 머리의 장난스러운 유혹자.webp",label:"푸른 머리의 장난스러운 유혹자.webp",kind:'member',person:'seoyul',wide:false},
+  {image:"assets/member-gallery/han-seoyul/han-seoyul-casual-01.webp",label:"HAN SEOYUL / CASUAL 01",kind:'member',wide:false,person:'seoyul'},
+  {image:"assets/member-gallery/han-seoyul/han-seoyul-casual-02.webp",label:"HAN SEOYUL / CASUAL 02",kind:'member',wide:false,person:'seoyul'},
   ...members.map(m=>({image:m.teaser,label:`${m.english} / TEASER`,kind:'teaser',wide:false})),
-  {image:'assets/taegyeong/반반 헤어의 봄호 커버.png',label:'TAEGYEONG / SPRING ISSUE COVER',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/CE5149E2-F58B-4EE0-B595-7367C1CA5CC3.jpeg',label:'TAEGYEONG / EDITORIAL PORTRAIT',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/반반 헤어의 별빛 주얼리 초상.png',label:'TAEGYEONG / CRYSTAL JEWELRY',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/벚꽃과 크리스털의 몽환적 초상.png',label:'TAEGYEONG / CHERRY BLOSSOM',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/벚꽃비 속 지친 소년.png',label:'TAEGYEONG / AFTER THE RAIN',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/분위기 있는 핑크 헤어 스트리트웨어 인물-1.png',label:'TAEGYEONG / STREET MOOD',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/분홍 머리의 무심한 소년-2.png',label:'TAEGYEONG / CASUAL LOOK',kind:'taegyeong',wide:false},
-  {image:'assets/taegyeong/창가의 멜랑콜리한 소년-3.png',label:'TAEGYEONG / WINDOW LIGHT',kind:'taegyeong',wide:false},
+  {image:'assets/taegyeong/반반 헤어의 봄호 커버.png',label:'TAEGYEONG / SPRING ISSUE COVER',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/CE5149E2-F58B-4EE0-B595-7367C1CA5CC3.jpeg',label:'TAEGYEONG / EDITORIAL PORTRAIT',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/반반 헤어의 별빛 주얼리 초상.png',label:'TAEGYEONG / CRYSTAL JEWELRY',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/벚꽃과 크리스털의 몽환적 초상.png',label:'TAEGYEONG / CHERRY BLOSSOM',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/벚꽃비 속 지친 소년.png',label:'TAEGYEONG / AFTER THE RAIN',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/분위기 있는 핑크 헤어 스트리트웨어 인물-1.png',label:'TAEGYEONG / STREET MOOD',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/분홍 머리의 무심한 소년-2.png',label:'TAEGYEONG / CASUAL LOOK',kind:'taegyeong',person:'taegyeong',wide:false},
+  {image:'assets/taegyeong/창가의 멜랑콜리한 소년-3.png',label:'TAEGYEONG / WINDOW LIGHT',kind:'taegyeong',person:'taegyeong',wide:false},
   {image:albumCoverUrl,label:'KNOCK KNOCK / 1ST MINI ALBUM',kind:'album',wide:false},
   {image:'assets/vanta-original-logo.png',label:'VANTA! / OFFICIAL LOGO',kind:'logo',wide:false}
 ];
@@ -240,7 +254,43 @@ function photoDialog(index){const item=galleryEntries[index];if(!item)return;sho
 document.addEventListener('click',e=>{const m=e.target.closest('[data-member]');if(m){memberDialog(m.dataset.member);return;}const p=e.target.closest('[data-profile-nav]');if(p){memberDialog(p.dataset.profileNav);return;}const a=e.target.closest('[data-album]');if(a){albumDialog(a.dataset.album);return;}const g=e.target.closest('[data-photo]');if(g){photoDialog(Number(g.dataset.photo));return;}const n=e.target.closest('[data-notice]');if(n){const parent=n.parentElement;const open=parent.classList.toggle('is-open');n.setAttribute('aria-expanded',String(open));parent.querySelector('.notice-detail').hidden=!open;return;}});
 closeDialog.addEventListener('click',hideDialog);overlay.querySelector('[data-close]').addEventListener('click',hideDialog);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)hideDialog();if(e.key==='Tab'&&!overlay.hidden){const focusable=[...overlay.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.offsetParent!==null);if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});
 const menuTrigger=document.getElementById('menuTrigger'),mobileMenu=document.getElementById('mobileMenu');function toggleMenu(open){menuTrigger.setAttribute('aria-expanded',String(open));menuTrigger.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');mobileMenu.classList.toggle('is-open',open);mobileMenu.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('lock-scroll',open);}menuTrigger.addEventListener('click',()=>toggleMenu(menuTrigger.getAttribute('aria-expanded')!=='true'));mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
-document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{const v=button.dataset.filter;document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});document.querySelectorAll('.gallery-card').forEach(c=>c.hidden=v!=='all'&&c.dataset.kind!==v);}));
+let activeGalleryFilter='all';
+let galleryExpanded=false;
+const galleryMore=document.getElementById('galleryMore');
+function galleryMatches(item,filter){
+  if(filter==='all') return true;
+  if(filter==='member') return item.kind==='member';
+  if(['ihyeon','sion','dogyeom','seoyul','taegyeong'].includes(filter)) return item.person===filter;
+  return item.kind===filter;
+}
+function renderGallery(){
+  const filtered=galleryEntries.map((item,index)=>({item,index})).filter(entry=>galleryMatches(entry.item,activeGalleryFilter));
+  const visible=galleryExpanded?filtered:filtered.slice(0,12);
+  gallery.innerHTML=visible.map(({item,index})=>`<button type="button" class="gallery-card ${item.wide?'wide':''}" data-photo="${index}" data-kind="${item.kind}" aria-label="${item.label} 확대"><figure><img src="${item.image}" alt="${item.label}" loading="lazy"><figcaption class="gallery-caption">${item.label}<span>↗</span></figcaption></figure></button>`).join('');
+  galleryMore.hidden=filtered.length<=12;
+  galleryMore.innerHTML=galleryExpanded?'SHOW LESS <span aria-hidden="true">－</span>':'MORE <span aria-hidden="true">＋</span>';
+  galleryMore.setAttribute('aria-expanded',String(galleryExpanded));
+  document.querySelectorAll('.filter').forEach(button=>{
+    const count=galleryEntries.filter(item=>galleryMatches(item,button.dataset.filter)).length;
+    const sup=button.querySelector('sup');
+    if(sup) sup.textContent=String(count).padStart(2,'0');
+  });
+}
+document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+  activeGalleryFilter=button.dataset.filter;
+  galleryExpanded=false;
+  document.querySelectorAll('.filter').forEach(b=>{
+    b.classList.toggle('active',b===button);
+    b.setAttribute('aria-pressed',String(b===button));
+  });
+  renderGallery();
+}));
+galleryMore.addEventListener('click',()=>{
+  galleryExpanded=!galleryExpanded;
+  renderGallery();
+  if(!galleryExpanded) document.getElementById('archive').scrollIntoView({behavior:'smooth',block:'start'});
+});
+renderGallery();
 const secretButton=document.getElementById('secretButton');secretButton.addEventListener('click',()=>{const el=document.getElementById('secretMessage');el.hidden=!el.hidden;secretButton.setAttribute('aria-expanded',String(!el.hidden));secretButton.firstChild.textContent=el.hidden?'UNLOCK THE OTHER SIDE ':'LOCK THE OTHER SIDE ';});
 const navLinks=[...document.querySelectorAll('.desktop-nav a')];const sections=[...document.querySelectorAll('main > section[id]')];if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('is-active',a.hash==='#'+entry.target.id));}})},{rootMargin:'-20% 0px -65% 0px',threshold:0});sections.forEach(s=>observer.observe(s));}
 /* Hero portraits are the user's original PixAI images; only DOM and CSS layout are applied. */

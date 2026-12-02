@@ -18,6 +18,14 @@
 
 /* HIDE PHOTO CAPTIONS */
 .gallery figcaption{display:none!important}
+
+/* CONSISTENT MEMBER BGM CONTROL */
+.bgm-toggle{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(232,166,201,.55);border-radius:999px;background:rgba(25,20,32,.92);backdrop-filter:blur(12px);color:var(--pale);font:600 10px 'DM Sans',sans-serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 8px 28px #0005}
+.bgm-toggle:hover{background:#352337;border-color:var(--pink)}
+.bgm-dot{width:7px;height:7px;border-radius:50%;background:#9d879b;box-shadow:0 0 0 4px #9d879b22}
+.bgm-toggle[aria-pressed="true"] .bgm-dot{background:var(--pink);box-shadow:0 0 0 4px #e8a6c933}
+.bgm-label{white-space:nowrap}
+@media(max-width:760px){.bgm-toggle{right:14px;bottom:14px;padding:12px 14px}}
 </style></head><body>
 <header class="topbar"><a class="brand" href="index.html">VANTA!</a><nav><a href="index.html#artist">MEMBERS</a><a href="#profile">PROFILE</a><a href="#story">STORY</a><a href="#gallery">GALLERY</a><a href="#music">MUSIC</a></nav></header>
 <main>
@@ -46,6 +54,23 @@
  box.addEventListener('click',e=>{if(e.target===box||e.target===closeBtn||e.target===enlarged)close();});
  const closeBtn=box.querySelector('button'); closeBtn.addEventListener('click',close);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))close();});
+})();
+</script>
+
+<button class="bgm-toggle" id="seoyul-bgm" type="button" aria-pressed="false" aria-label="배경음악 재생"><span class="bgm-dot" aria-hidden="true"></span><span class="bgm-label" id="seoyul-bgm-label">BGM OFF</span></button>
+<audio id="seoyul-bgm-audio" src="assets/audio/BLUE SILENCE.mp3" preload="none" loop></audio>
+<script>
+(function(){
+ const button=document.getElementById('seoyul-bgm');
+ const audio=document.getElementById('seoyul-bgm-audio');
+ const label=document.getElementById('seoyul-bgm-label');
+ if(!button||!audio||!label)return;
+ button.addEventListener('click',async function(){
+  if(audio.paused){
+   try{await audio.play();button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','배경음악 끄기');label.textContent='BGM ON';}
+   catch(error){label.textContent='재생할 수 없음';button.setAttribute('aria-pressed','false');}
+  }else{audio.pause();button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','배경음악 재생');label.textContent='BGM OFF';}
+ });
 })();
 </script>
 </body></html>
